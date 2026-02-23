@@ -9,5 +9,6 @@ def load_data(path: str) -> pd.DataFrame:
 
     # TODO (OPTIONAL): Parse created_date as datetime for time-based filters
     # HINT: pd.to_datetime
+    df["created_date"] = pd.to_datetime(df["created_date"])
 
     return df

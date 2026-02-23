@@ -37,6 +37,10 @@ def main() -> None:
     # HINT: st.write / st.dataframe
     # st.write(...)
     # st.dataframe(...)
+    row_count = len(df)
+    st.write("Number of rows:", row_count)
+    st.dataframe(df.head(), use_container_width=True)
+    st.write(df['complaint_type'].value_counts())
 
     # -------------------------
     # Filters (sidebar by default)
@@ -52,13 +56,13 @@ def main() -> None:
     # - changing a widget reruns the script top-to-bottom
     # - df_f changes because selections changes
     # -------------------------
+    st.info("Streamlit reruns the script from top-to-bottom when a widget changes, making df_f change for every selection change.")
 
     # -------------------------
     # Header metrics
     # -------------------------
     # TODO (IN-CLASS): Replace placeholder metrics with real calculations
     header_metrics(df_f)
-
     st.divider()
 
     # -------------------------
@@ -94,7 +98,9 @@ def main() -> None:
     # TODO (IN-CLASS): Add a footer with a short 'design note'
     # - 2–3 sentences: who is the audience + what questions can they answer?
     # -------------------------
-
+    st.write("The audience for this dashboard would be good for first-responders or city officials in New York. "
+             "The table records channels of communication with response time on complaints, which would be helpful for "
+             "city officials to determine common complaints in specific boroughs or ways to mitigate those that have long response times.")
 
 if __name__ == "__main__":
     main()

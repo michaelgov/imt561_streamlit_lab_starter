@@ -14,11 +14,11 @@ def header_metrics(df: pd.DataFrame) -> None:
     # - Median response time
     # - % from Web vs Phone vs App (pick one)
     with c1:
-        st.metric("Total complaints", "TODO")
+        st.metric("Total complaints", len(df))
     with c2:
-        st.metric("Median response (days)", "TODO")
+        st.metric("Median response (days)", df['response_time_days'].median().round(2))
     with c3:
-        st.metric("Most common complaint", "TODO")
+        st.metric("Most common complaint", df['complaint_type'].mode()[0])
 
 
 def body_layout_tabs(df: pd.DataFrame) -> None:
@@ -28,17 +28,25 @@ def body_layout_tabs(df: pd.DataFrame) -> None:
     with t1:
         st.subheader("Response Time Distribution")
         plot_response_hist(df)
-
-        # TODO (IN-CLASS): Add a short interpretation sentence under the chart
+        st.write("From this chart, we can see that common response times for complaints usually are within 3-7 days.")
 
     with t2:
         st.subheader("Median Response Time by Borough")
         plot_borough_bar(df)
 
         # TODO (IN-CLASS): Add a second view here (e.g., count by borough)
+        st.subheader("Count by Borough")
+        counts = df["borough"].value_counts().sort_values()
+        st.bar_chart(counts)
 
     with t3:
         st.subheader("Filtered Rows")
         st.dataframe(df, use_container_width=True, height=480)
-
         # TODO (OPTIONAL): Add st.download_button to export filtered rows
+        csv = df.to_csv(index=False).encode("utf-8")
+        st.download_button(
+            label="Download the filtered rows",
+            data=csv,
+            file_name="filtered_data.csv",
+            mime='text/csv',
+        )
